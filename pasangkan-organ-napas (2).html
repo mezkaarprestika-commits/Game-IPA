@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasangkan Organ Napas: Game IPA Kelas 8</title>
+<meta name="claude:search" content="Game edukasi IPA kelas 8 tentang sistem pernapasan. Pemain memasangkan nama organ pernapasan (hidung, laring, trakea, alveolus, diafragma dan lainnya) dengan fungsinya lewat tarik kartu atau ketuk, atau bermain memory match. Tiga level, skor, bintang, dan fakta singkat. Tampilan serba merah muda untuk ponsel.">
+<style>
+:root{--bg:#fff0f6;--card:#fff;--ink:#4a1230;--mute:#8a4a68;--acc:#db2777;--accink:#fff;--soft:#fbcfe8;--ok:#15803d;--okbg:#dcfce7;--warn:#c2410c;--warnbg:#ffedd5;--line:#f3a8cd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26091a;--card:#3a1228;--ink:#ffe4f1;--mute:#f0abcf;--acc:#f472b6;--accink:#3a0a22;--soft:#5b1b3f;--ok:#86efac;--okbg:#14532d;--warn:#fdba74;--warnbg:#7c2d12;--line:#7a2a56}}
+:root[data-theme="dark"]{--bg:#26091a;--card:#3a1228;--ink:#ffe4f1;--mute:#f0abcf;--acc:#f472b6;--accink:#3a0a22;--soft:#5b1b3f;--ok:#86efac;--okbg:#14532d;--warn:#fdba74;--warnbg:#7c2d12;--line:#7a2a56}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font-size:1.4rem;line-height:1.2}
+h2{margin:6px 0;font-size:1.25rem}
+p{line-height:1.45;margin:6px 0}
+.mute{color:var(--mute);font-size:.92rem}
+button{font:inherit;font-weight:700;min-height:48px;min-width:48px;border:0;border-radius:16px;padding:8px 16px;background:var(--acc);color:var(--accink);cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.95)}
+button.alt{background:var(--card);color:var(--ink);border:2px solid var(--acc)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button[disabled]{opacity:.55;cursor:default}
+.sz{display:flex;gap:6px}.sz button{padding:0 10px}
+.bub{display:block;width:100%;border-radius:999px;font-size:1.1rem;min-height:60px;margin:10px 0;animation:fl 3s ease-in-out infinite}
+.bub:nth-child(2){animation-delay:.6s}
+@keyframes fl{50%{transform:translateY(-5px)}}
+.lv{display:flex;gap:8px}.lv button{flex:1}
+.lv button.on{background:var(--acc);color:var(--accink)}
+.hud{display:flex;justify-content:space-between;gap:6px;margin:12px 0 6px;font-weight:700}
+.hud span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.95rem}
+#msg{min-height:3.2em;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:.92rem;line-height:1.35}
+#msg.ok{background:var(--okbg);color:var(--ok)}#msg.no{background:var(--warnbg);color:var(--warn)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.col{display:flex;flex-direction:column;gap:8px}
+.card{min-height:58px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 10px;font-size:.92rem;font-weight:600;text-align:left;line-height:1.25}
+.card.o{border-color:var(--acc);font-weight:800}
+.card.f{touch-action:none;cursor:grab}
+.card.sel{outline:3px solid var(--acc);background:var(--soft)}
+.card.done{background:var(--okbg);border-color:var(--ok);color:var(--ok);animation:pop .4s}
+.card.bad{background:var(--warnbg);border-color:var(--warn);animation:sh .35s}
+.card.hint{outline:3px dashed var(--acc);background:var(--soft)}
+.card.drag{position:relative;z-index:5;box-shadow:0 8px 18px #0004;cursor:grabbing}
+@keyframes pop{40%{transform:scale(1.07)}}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.mc{min-height:84px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:.8rem;padding:6px}
+.mc.back{background:var(--acc);color:var(--accink);font-size:1.6rem}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row button{flex:1}
+.stars{font-size:2.2rem;letter-spacing:6px;color:var(--acc)}
+ul.sum{padding-left:18px;margin:8px 0;font-size:.9rem;line-height:1.5}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Pasangkan Organ Napas</h1><div class="sz"><button class="alt" id="am" aria-label="Perkecil huruf">A-</button><button class="alt" id="ap" aria-label="Perbesar huruf">A+</button></div></header>
+<p class="mute">IPA Kelas 8 · Sistem Pernapasan Manusia</p>
+
+<section id="menu">
+<p>Pasangkan setiap organ dengan fungsinya. Pilih cara bermain dan levelmu.</p>
+<div class="lv" id="lvs" role="group" aria-label="Pilih level"><button data-l="0" class="on">Level 1 · 4 pasang</button><button data-l="1">Level 2 · 6 pasang</button><button data-l="2">Level 3 · 8 pasang</button></div>
+<button class="bub" id="m1">Pasangkan Kartu</button>
+<button class="bub" id="m2">Memory Match</button>
+<p class="mute" id="bests"></p>
+</section>
+
+<section id="game" hidden>
+<div class="hud"><span id="sc">Skor 0</span><span id="lvt">Level 1</span><span id="tm">0:00</span></div>
+<div id="msg" role="status" aria-live="polite">Ayo mulai!</div>
+<div id="board"></div>
+<div class="row"><button class="alt" id="hint">Petunjuk (2)</button><button class="alt" id="back">Menu</button></div>
+</section>
+
+<section id="result" hidden>
+<h2 id="rt">Level selesai!</h2>
+<div class="stars" id="st" aria-label="Bintang"></div>
+<p id="rs"></p>
+<p class="mute">Ringkasan organ dan fungsinya:</p>
+<ul class="sum" id="sum"></ul>
+<div class="row"><button id="next">Lanjut ke level berikutnya</button><button class="alt" id="again">Main lagi</button><button class="alt" id="menu2">Pilih mode</button></div>
+</section>
+</main>
+<script>
+(function(){
+var DATA=[
+{o:'Hidung',f:'Menyaring, menghangatkan, dan melembapkan udara',k:'Rambut hidung dan lendir menyaring debu.'},
+{o:'Faring',f:'Persimpangan jalur udara dan makanan',k:'Udara dan makanan sama-sama melewati faring.'},
+{o:'Laring',f:'Pangkal tenggorokan, tempat pita suara',k:'Pita suara menghasilkan suara.'},
+{o:'Epiglotis',f:'Menutup laring saat menelan',k:'Mencegah makanan masuk ke saluran napas.'},
+{o:'Trakea',f:'Batang tenggorokan dengan cincin tulang rawan berbentuk C',k:'Cincin C menjaga saluran tetap terbuka.'},
+{o:'Bronkus',f:'Percabangan trakea ke paru-paru kanan dan kiri',k:'Ada dua bronkus: kanan dan kiri.'},
+{o:'Bronkiolus',f:'Cabang kecil bronkus menuju alveolus',k:'Bronkiolus bercabang menuju alveolus.'},
+{o:'Alveolus',f:'Tempat pertukaran gas O2 dan CO2',k:'Dindingnya sangat tipis dan dikelilingi kapiler darah.'},
+{o:'Paru-paru',f:'Organ utama pernapasan; kanan 3 lobus, kiri 2 lobus',k:'Paru-paru kanan 3 lobus, kiri 2 lobus.'},
+{o:'Pleura',f:'Selaput pembungkus paru-paru',k:'Membungkus dan melindungi paru-paru.'},
+{o:'Diafragma',f:'Otot sekat rongga dada dan perut yang membantu bernapas',k:'Berkontraksi dan mendatar saat menarik napas.'}];
+var NP=[4,6,8],$=function(i){return document.getElementById(i)};
+var mode=1,lv=0,sel=null,S={},tmr,tOut;
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function bestKey(){return 'po_best_'+mode}
+function getBest(m){try{return +localStorage.getItem('po_best_'+m)||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem(bestKey(),v)}catch(e){}}
+function show(id){['menu','game','result'].forEach(function(x){$(x).hidden=x!=id})}
+function msg(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function hud(){$('sc').textContent='Skor '+S.score;$('lvt').textContent='Level '+(lv+1);$('hint').textContent='Petunjuk ('+S.hints+')';$('hint').disabled=S.hints<=0}
+function menuBests(){var a=getBest(1),b=getBest(2);$('bests').textContent=(a||b)?'Skor terbaik: Pasangkan Kartu '+a+' · Memory Match '+b:''}
+function begin(m,l,keep){mode=m;lv=l;var sc=keep?S.score:0;S={score:sc,mist:0,hints:2,solved:0,t:0,pairs:sh(DATA).slice(0,NP[l]),lock:false};sel=null;show('game');msg(m==1?'Ketuk organ lalu fungsinya, atau tarik kartu fungsi ke organ.':'Buka dua kartu. Cocokkan organ dengan fungsinya.');clearInterval(tmr);tmr=setInterval(function(){S.t++;$('tm').textContent=fmt(S.t)},1000);$('tm').textContent='0:00';hud();m==1?pairBoard():memBoard()}
+function good(i){S.score+=10;S.solved++;msg('Benar! '+DATA[i].o+': '+DATA[i].k,'ok');hud();if(S.solved==S.pairs.length)setTimeout(finish,900)}
+function bad(){S.mist++;if(lv>0)S.score=Math.max(0,S.score-2);msg('Belum tepat, coba lagi!','no');hud()}
+function pairBoard(){var b=$('board');b.innerHTML='';var cols=el('div','cols'),L=el('div','col'),R=el('div','col');
+S.pairs.forEach(function(p){var c=el('button','card o',p.o);c.dataset.k=p.o;c.addEventListener('click',function(){pick(c,'o')});L.appendChild(c)});
+sh(S.pairs).forEach(function(p){var c=el('button','card f',p.f);c.dataset.k=p.o;c.addEventListener('click',function(){if(c._d){c._d=false;return}pick(c,'f')});dragify(c);R.appendChild(c)});
+cols.appendChild(L);cols.appendChild(R);b.appendChild(cols)}
+function pick(c,side){if(c.classList.contains('done'))return;if(sel&&sel.side!=side){var a=sel.el;sel.el.classList.remove('sel');sel=null;try2(a,c)}else{if(sel)sel.el.classList.remove('sel');sel={el:c,side:side};c.classList.add('sel')}}
+function try2(a,b){if(a.dataset.k===b.dataset.k){[a,b].forEach(function(x){x.classList.add('done');x.disabled=true});good(idx(a.dataset.k))}else{[a,b].forEach(function(x){x.classList.add('bad');setTimeout(function(){x.classList.remove('bad')},400)});bad()}}
+function idx(k){for(var i=0;i<DATA.length;i++)if(DATA[i].o===k)return i}
+function dragify(c){var sx,sy,on=false,id;
+c.addEventListener('pointerdown',function(e){if(c.classList.contains('done'))return;sx=e.clientX;sy=e.clientY;on=true;id=e.pointerId;c._d=false});
+c.addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!c._d&&Math.hypot(dx,dy)>10){c._d=true;c.classList.add('drag');try{c.setPointerCapture(id)}catch(x){}}if(c._d)c.style.transform='translate('+dx+'px,'+dy+'px)'});
+function up(e){if(!on)return;on=false;if(c._d){c.style.transform='';c.classList.remove('drag');var t=document.elementFromPoint(e.clientX,e.clientY),o=t&&t.closest&&t.closest('.card.o');if(sel){sel.el.classList.remove('sel');sel=null}if(o&&!o.classList.contains('done'))try2(o,c)}}
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',function(){on=false;c.style.transform='';c.classList.remove('drag')})}
+function memBoard(){var b=$('board'),cards=[];S.pairs.forEach(function(p){cards.push({k:p.o,t:p.o,s:'o'});cards.push({k:p.o,t:p.f,s:'f'})});cards=sh(cards);
+var g=el('div','grid'+(cards.length>8?' g3':''));S.open=[];
+cards.forEach(function(c){var x=el('button','card mc back','?');x.setAttribute('aria-label','Kartu tertutup');x._c=c;x.addEventListener('click',function(){flip(x)});g.appendChild(x)});b.innerHTML='';b.appendChild(g)}
+function up(x,on){x.classList.toggle('back',!on);x.textContent=on?x._c.t:'?';x.setAttribute('aria-label',on?x._c.t:'Kartu tertutup')}
+function flip(x){if(S.lock||x.classList.contains('done')||S.open.indexOf(x)>-1)return;up(x,1);S.open.push(x);if(S.open.length<2)return;var a=S.open[0],b=S.open[1];S.lock=true;
+if(a._c.k===b._c.k&&a._c.s!==b._c.s){setTimeout(function(){[a,b].forEach(function(y){y.classList.add('done');y.disabled=true});S.open=[];S.lock=false;good(idx(a._c.k))},350)}
+else{bad();setTimeout(function(){up(a,0);up(b,0);S.open=[];S.lock=false},1000)}}
+function hint(){if(S.hints<=0||S.lock)return;var left=S.pairs.filter(function(p){return !$('board').querySelector('.done[data-k="'+p.o+'"]')&&!Array.prototype.some.call($('board').querySelectorAll('.done'),function(d){return (d.dataset.k||(d._c&&d._c.k))===p.o})});if(!left.length)return;var p=left[Math.floor(Math.random()*left.length)];S.hints--;S.score=Math.max(0,S.score-5);hud();
+if(mode==1){var n=$('board').querySelectorAll('[data-k="'+p.o+'"]');n.forEach(function(x){x.classList.add('hint')});setTimeout(function(){n.forEach(function(x){x.classList.remove('hint')})},1600);msg('Petunjuk: pasangkan “'+p.o+'”.')}
+else{var cs=Array.prototype.filter.call($('board').querySelectorAll('.mc'),function(x){return x._c.k===p.o&&!x.classList.contains('done')&&S.open.indexOf(x)<0});S.lock=true;cs.forEach(function(x){up(x,1)});msg('Petunjuk: ingat dua kartu ini!');setTimeout(function(){cs.forEach(function(x){up(x,0)});S.lock=false},1300)}}
+function finish(){clearInterval(tmr);var st=S.mist<=1?3:(S.mist<=3?2:1);$('st').textContent='★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st);var b=getBest(mode),nb=S.score>b;if(nb)setBest(S.score);
+$('rt').textContent=lv<2?'Level '+(lv+1)+' selesai!':'Semua level selesai!';$('rs').textContent='Skor '+S.score+' · Kesalahan '+S.mist+' · Waktu '+fmt(S.t)+(nb?' · Skor terbaik baru!':'');
+var u=$('sum');u.innerHTML='';S.pairs.forEach(function(p){var li=el('li');var s=el('strong',null,p.o);li.appendChild(s);li.appendChild(document.createTextNode(': '+p.f));u.appendChild(li)});$('next').hidden=lv>=2;show('result');menuBests()}
+document.querySelectorAll('#lvs button').forEach(function(b){b.addEventListener('click',function(){lv=+b.dataset.l;document.querySelectorAll('#lvs button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+$('m1').onclick=function(){begin(1,lv)};$('m2').onclick=function(){begin(2,lv)};
+$('hint').onclick=hint;$('back').onclick=function(){clearInterval(tmr);menuBests();show('menu')};$('menu2').onclick=function(){menuBests();show('menu')};
+$('next').onclick=function(){begin(mode,lv+1,true)};$('again').onclick=function(){begin(mode,lv)};
+var fs=16;$('ap').onclick=function(){fs=Math.min(22,fs+2);document.documentElement.style.fontSize=fs+'px'};$('am').onclick=function(){fs=Math.max(13,fs-2);document.documentElement.style.fontSize=fs+'px'};
+menuBests();
+})();
+</script>
+</body>
+</html>
